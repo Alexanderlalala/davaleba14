@@ -1,0 +1,19 @@
+{% extends 'shop_app/base.html' %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Cart of - {{ request.user.username }}</h1>
+<table>
+    <tr><th>Product</th><th>Price</th><th>Amount</th><th>Sum of everything</th></tr>
+    {% for item in cart_items %}
+    <tr>
+        <td><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a></td>
+        <td>{{ item.product.price }} ₾</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.subtotal }} ₾</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Cart is empty</td></tr>
+    {% endfor %}
+</table>
+<h3>Total: {{ total }} ₾</h3>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'shop_app/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p><b>Category: </b> {{ product.category }}</p>
+<p><b>Price: </b> {{ product.price }} ₾</p>
+<p><b>How much left in stock: </b> {{ product.stock }} </p>
+<p>{{ product.description }}</p>
+<a class="btn" href="{% url 'product_list' %}">← previous products</a>
+{% endblock %}
